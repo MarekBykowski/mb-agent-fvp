@@ -31,7 +31,8 @@ data/stages/fvp.md         # stages for /what-next: fork change, build, run, boo
 data/review/fvp.md         # rules for /review-commit: U-Boot, TF-A, meta-arm
 data/upstream/fvp.md       # for /upstream-proposals: where the local changes are
 data/teach/u-boot.md       # learning path for /teach u-boot and /recap u-boot
-progress/u-boot.md         # your progress, written by /teach here (not copied to the project)
+data/teach/bitbake.md      # learning path for /teach bitbake, built on the notes in meta-cxl.wiki
+progress/*.md              # your progress, written by /teach here (not copied to the project)
 skills/start/              # /start: how to build and run, and the next step
 skills/diagnose/           # /diagnose: why a bitbake build failed
 skills/boot-log/           # /boot-log: where the FVP boot stopped
