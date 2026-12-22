@@ -57,3 +57,14 @@ U-Boot
 Then **Mismatches**: anything that means a change is not in the build (local branch differs from
 the built one, unpushed commits, built commit older than GitHub), and the command that fixes it,
 for the user to run.
+
+To put a clone on the branch that is built, give `git checkout -b`, one command per line; never
+`git switch`:
+
+```sh
+cd CLONE
+git fetch github
+git checkout -b BRANCH github/BRANCH
+```
+
+If the local branch already exists: `git checkout BRANCH`.
