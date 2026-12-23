@@ -30,9 +30,9 @@ rules/fvp.md               # the project map, loaded in every session: build and
 data/stages/fvp.md         # stages for /what-next: fork change, build, run, boot, target
 data/review/fvp.md         # rules for /review-commit: U-Boot, TF-A, meta-arm
 data/upstream/fvp.md       # for /upstream-proposals: where the local changes are
-data/teach/u-boot.md       # learning path for /teach u-boot and /recap u-boot
+data/teach/u-boot.md       # learning path for /teach u-boot, /teach u-boot map, /recap u-boot
 data/teach/bitbake.md      # learning path for /teach bitbake, built on the notes in meta-cxl.wiki
-progress/*.md              # your progress, written by /teach here (not copied to the project)
+.learning/teach/*.md       # your progress, written by /teach; ignored by git, never pushed
 skills/start/              # /start: how to build and run, and the next step
 skills/diagnose/           # /diagnose: why a bitbake build failed
 skills/boot-log/           # /boot-log: where the FVP boot stopped
