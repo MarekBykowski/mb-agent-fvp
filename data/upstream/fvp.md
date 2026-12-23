@@ -1,6 +1,6 @@
 # Upstream: where the local changes are
 
-Read by `/upstream-proposals`. Paths are in the `fvp` container. How to send: `../review/fvp.md`.
+Read by `/upstream-proposals`. Paths are in the `fvp` container. How to send: `../review/yocto.md` and `../review/fvp.md`.
 
 ## Notes the user already wrote (read first, continue from them)
 

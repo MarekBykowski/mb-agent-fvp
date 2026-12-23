@@ -4,6 +4,22 @@ A learning project: a BSP for the Armv8-A Base Platform FVP (`fvp-base`), built 
 meta-arm, booting TF-A -> U-Boot -> Linux. Focus: how meta-arm supports `fvp-base` (machine
 config, bbappends, `.inc` files, patches) and what of it could go upstream.
 
+## Project facts
+
+The names the yocto layer's skills use (`.claude/rules/yocto/yocto.md`):
+
+| Name | Here |
+|---|---|
+| PROJECT | `~/fvp/yocto-new` (Yocto whinlatter, no poky) |
+| BUILD | `~/fvp/yocto-new/build` |
+| MACHINE | `fvp-base` |
+| IMAGE | `core-image-marek` |
+| DEPLOY | `~/fvp/yocto-new/build/tmp/deploy/images/fvp-base/` |
+| USER_LAYER | `~/fvp/yocto-new/layers/meta-arm-marek/` |
+| BSP_LAYER | `~/fvp/yocto-new/layers/meta-arm/` (`meta-arm-bsp/` has the machine) |
+| COMPONENTS | the table "Where each component's source is set" below |
+| NOTES | `~/fvp/repos/meta-cxl.wiki` |
+
 ## Build and run (the user runs these)
 
 The commands live in `~/fvp/yocto-new/source_me.sh`: `source source_me.sh`, then `mb_yocto_build`
@@ -81,8 +97,8 @@ TF-A recipes in meta-arm: `meta-arm/recipes-bsp/trusted-firmware-a/` (2.10.x LTS
 
 ## The user's layer (`layers/meta-arm-marek/`)
 
-The user develops on branches in their forks, not with patches in Yocto, and it stays so. The
-layer only points the recipes at the forks.
+Forks, not patches (`.claude/rules/yocto/yocto.md`): the layer only points the recipes at the
+forks.
 
 The layers (paths under `~/fvp/yocto-new/layers/`):
 
@@ -170,26 +186,14 @@ patches come with meta-arm's 2.13.0 recipe. So the build is the fork plus meta-a
 When a fork already has the change a patch makes, `do_patch` fails: check
 `build/tmp/work/fvp_base-poky-linux/<recipe>/<version>/temp/log.do_patch` ("Applying patch").
 
-### The daily cycle
-
-```
- edit ─▶ commit ─▶ git push github <branch from SRC_URI> ─▶ bitbake core-image-marek ─▶ run.sh
-  (~/fvp/repos/...)                                          (AUTOREV fetches the new
-                                                             commit; bitbake -c cleansstate
-                                                             RECIPE if it does not)
-```
-
 ## Finding what is in effect
+
+The commands are in `.claude/rules/yocto/yocto.md`; here, e.g.:
 
 ```sh
 cd ~/fvp/yocto-new && source layers/openembedded-core/oe-init-build-env build
-bitbake-layers show-appends | grep -A3 -E "u-boot|trusted-firmware-a"
-bitbake -e u-boot | grep -E "^(PV|SRC_URI|SRCREV|UBOOT_MACHINE)="
 bitbake -e trusted-firmware-a | grep -E "^(PV|SRC_URI|TFA_PLATFORM|TFA_BUILD_TARGET|EXTRA_OEMAKE)="
-bitbake -e virtual/kernel | grep -E "^(PV|SRC_URI|SRCREV_machine|KBRANCH)="
 ```
-
-Work dirs and logs: `build/tmp/work/<arch>/<recipe>/<version>/` (`temp/log.do_*`, the unpacked source).
 
 ## Docs in the source trees
 
